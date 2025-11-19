@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home | Loan Prediction System</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom right, #e8f0ff, #f5f9ff);
+      margin: 0;
+      color: #1e293b;
+      text-align: center;
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: #2563eb;
+      padding: 16px 0;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #facc15;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 80px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 0px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      text-align: left;
+    }
+
+    .title {
+      text-align: center;
+      color: #1d4ed8;
+      font-size: 2.4rem;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .square-img {
+      width: 330px;
+      height: 330px;
+      object-fit: cover;
+      display: block;
+      margin: 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      transition: 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <a href="/"><span>🏠</span> Home</a>
+    <a href="/about"><span>ℹ️</span> About Us</a>
+    <a href="/predict"><span>📊</span> Prediction</a>
+    <a href="/chatbot"><span>🤖</span> Chatbot</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <h1 class="title">🚀 Loan Prediction System</h1>
+
+    <h2>📋 Welcome to the Loan Prediction System!</h2>
+    <p>
+      This system helps you predict whether your loan application will be approved or rejected using machine learning.
+      Enter your personal and financial details to get an instant prediction.
+    </p>
+
+    <img src="/loan1.png" alt="Loan System" class="square-img">
+
+    <h2>🛠 Project Overview</h2>
+    <p>
+      This project was developed using machine learning techniques including Logistic Regression and Decision Trees.
+      The goal is to assist users with quick and accurate loan eligibility predictions.
+    </p>
+  </div>
+</body>
+</html>

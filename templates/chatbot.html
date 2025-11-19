@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loan Chatbot Assistant</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom right, #e8f0ff, #f5f9ff);
+      margin: 0;
+      color: #1e293b;
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: #2563eb;
+      padding: 16px 0;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #facc15;
+    }
+
+    /* CHAT CONTAINER */
+    .chat-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 0px;
+      padding: 25px 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      height: 70vh;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      max-width: 80%;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    .user {
+      background: #dbeafe;
+      align-self: flex-end;
+    }
+
+    .assistant {
+      background: #e0e7ff;
+      align-self: flex-start;
+    }
+
+    /* INPUT AREA */
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 5px rgba(37,99,235,0.2);
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #2563eb;
+      color: white;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/"><span>🏠</span> Home</a>
+    <a href="/about"><span>ℹ️</span> About Us</a>
+    <a href="/predict"><span>📊</span> Prediction</a>
+    <a href="/chatbot"><span>🤖</span> Chatbot</a>
+  </nav>
+
+  <!-- CHAT INTERFACE -->
+  <div class="chat-container">
+
+    <div class="messages" id="chatMessages">
+      <div class="message assistant">👋 Hello! I'm your Loan Assistant. Ready to begin? (Yes/No)</div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your message..." autocomplete="off">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    let step = -1;
+    let answers = {};
+
+    // ENTER KEY SUPPORT
+    document.getElementById("userInput").addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            sendMessage();
+        }
+    });
+
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const userMessage = input.value.trim();
+      if (!userMessage) return;
+
+      appendMessage(userMessage, "user");
+      input.value = "";
+
+      const response = await fetch("/chatbot/message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMessage, step: step, answers: answers })
+      });
+
+      const data = await response.json();
+      appendMessage(data.response, "assistant");
+
+      if (data.step !== undefined) step = data.step;
+      if (data.answers) answers = data.answers;
+
+      if (data.done) {
+        document.querySelector(".input-area").style.display = "none";
+      }
+    }
+
+    function appendMessage(text, sender) {
+      const box = document.getElementById("chatMessages");
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.textContent = text;
+      box.appendChild(msg);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
